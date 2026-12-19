@@ -23,7 +23,7 @@
               <input
                 type="text"
                 id="firstName"
-                name="firstName"
+                name="First Name"
                 formControlName="firstName"
                 class="form-input"
                 autocomplete="given-name"
@@ -38,7 +38,7 @@
               <input
                 type="text"
                 id="lastName"
-                name="lastName"
+                name="Last Name"
                 formControlName="lastName"
                 class="form-input"
                 autocomplete="family-name"
@@ -56,7 +56,7 @@
               <input
                 type="email"
                 id="email"
-                name="email"
+                name="Email"
                 formControlName="email"
                 class="form-input"
                 autocomplete="email"
@@ -81,7 +81,7 @@
               <input
                 type="tel"
                 id="phone"
-                name="phone"
+                name="Phone Number"
                 formControlName="phone"
                 class="form-input"
                 autocomplete="tel"
@@ -134,7 +134,11 @@
               </select>
             </div>
             <!-- Only this hidden field (YYYY-MM-DD) is sent to Basin -->
-            <input type="hidden" name="childDob" formControlName="childDob" />
+            <input
+              type="hidden"
+              name="Child Date of Birth"
+              formControlName="childDob"
+            />
             @if (dobInvalid) {
               <p class="error-message">Please enter a valid date of birth.</p>
             }
@@ -147,7 +151,7 @@
             </label>
             <select
               id="program"
-              name="program"
+              name="Program Interested In"
               formControlName="program"
               class="form-select"
               aria-required="true"
@@ -167,6 +171,7 @@
             </select>
           </div>
 
+          <!-- [attr.name] is used because Angular requires a radio's name to equal its formControlName when set as a plain attribute -->
           <fieldset class="form-group radio-group">
             <legend class="form-label">
               Is your child potty trained?
@@ -177,7 +182,7 @@
                 <input
                   type="radio"
                   id="pottyYes"
-                  name="pottyTrained"
+                  [attr.name]="'Potty Trained'"
                   value="Yes"
                   formControlName="pottyTrained"
                 />
@@ -187,7 +192,7 @@
                 <input
                   type="radio"
                   id="pottyNo"
-                  name="pottyTrained"
+                  [attr.name]="'Potty Trained'"
                   value="No"
                   formControlName="pottyTrained"
                 />
@@ -203,7 +208,7 @@
             >
             <textarea
               id="message"
-              name="message"
+              name="Message"
               formControlName="message"
               class="form-textarea"
               aria-required="true"

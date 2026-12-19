@@ -48,7 +48,7 @@ export class BaseContactComponent implements OnInit, OnDestroy {
     dobMonth: new FormControl(''),
     dobDay: new FormControl(''),
     dobYear: new FormControl(''),
-    // Hidden control holding the combined YYYY-MM-DD value (submitted to Basin)
+    // Hidden control holding the combined readable date (submitted to Basin)
     childDob: new FormControl('', Validators.required),
     program: new FormControl('', Validators.required),
     pottyTrained: new FormControl('', Validators.required),
@@ -139,7 +139,7 @@ export class BaseContactComponent implements OnInit, OnDestroy {
   }
 
   /**
-   * Combines the three dropdowns into one YYYY-MM-DD value.
+   * Combines the three dropdowns into one readable value (e.g. February 16, 2024).
    * Leaves it empty for impossible dates (e.g. Feb 31) and future dates.
    */
   private syncDob() {
@@ -157,7 +157,7 @@ export class BaseContactComponent implements OnInit, OnDestroy {
         date.getDate() === d;
 
       if (isRealDate && date <= new Date()) {
-        value = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        value = `${this.months[m - 1].label} ${d}, ${y}`;
       }
     }
 
