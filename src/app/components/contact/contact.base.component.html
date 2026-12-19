@@ -3,7 +3,9 @@
     <div class="form-column">
       <div class="form-card">
         <h3 class="form-title">Get in Touch</h3>
-        <p class="form-hint">Fields marked with an asterisk (*) are required.</p>
+        <p class="form-hint">
+          Fields marked with an asterisk (*) are required.
+        </p>
         <form
           name="contact"
           [formGroup]="contactForm"
@@ -45,63 +47,154 @@
             </div>
           </div>
 
-          <div class="form-group">
-            <label for="email" class="form-label">
-              Email <span aria-hidden="true" class="required-asterisk">*</span>
-            </label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              formControlName="email"
-              class="form-input"
-              autocomplete="email"
-              aria-required="true"
-              [attr.aria-invalid]="emailInvalid"
-              aria-describedby="email-error"
-            />
-            @if (emailInvalid) {
-              <p id="email-error" class="error-message">
-                Please enter a valid email address.
-              </p>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email" class="form-label">
+                Email
+                <span aria-hidden="true" class="required-asterisk">*</span>
+              </label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                formControlName="email"
+                class="form-input"
+                autocomplete="email"
+                aria-required="true"
+                [attr.aria-invalid]="emailInvalid"
+                aria-describedby="email-error"
+              />
+              @if (emailInvalid) {
+                <p id="email-error" class="error-message">
+                  Please enter a valid email address.
+                </p>
+              }
+            </div>
+
+            <div class="form-group">
+              <label for="phone" class="form-label">
+                Phone Number
+                <span aria-hidden="true" class="required-asterisk"
+                  >*</span
+                ></label
+              >
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                formControlName="phone"
+                class="form-input"
+                autocomplete="tel"
+                aria-required="true"
+              />
+            </div>
+          </div>
+
+          <fieldset class="form-group dob-group">
+            <legend class="form-label">
+              Child's Date of Birth
+              <span aria-hidden="true" class="required-asterisk">*</span>
+            </legend>
+            <div class="dob-row">
+              <select
+                id="dobMonth"
+                formControlName="dobMonth"
+                class="form-select"
+                aria-label="Birth month"
+                aria-required="true"
+              >
+                <option value="">Month</option>
+                @for (m of months; track m.value) {
+                  <option [value]="m.value">{{ m.label }}</option>
+                }
+              </select>
+              <select
+                id="dobDay"
+                formControlName="dobDay"
+                class="form-select"
+                aria-label="Birth day"
+                aria-required="true"
+              >
+                <option value="">Day</option>
+                @for (d of days; track d) {
+                  <option [value]="d">{{ d }}</option>
+                }
+              </select>
+              <select
+                id="dobYear"
+                formControlName="dobYear"
+                class="form-select"
+                aria-label="Birth year"
+                aria-required="true"
+              >
+                <option value="">Year</option>
+                @for (y of years; track y) {
+                  <option [value]="y">{{ y }}</option>
+                }
+              </select>
+            </div>
+            <!-- Only this hidden field (YYYY-MM-DD) is sent to Basin -->
+            <input type="hidden" name="childDob" formControlName="childDob" />
+            @if (dobInvalid) {
+              <p class="error-message">Please enter a valid date of birth.</p>
             }
-          </div>
+          </fieldset>
 
           <div class="form-group">
-            <label for="phone" class="form-label">
-              Phone Number
-              <span aria-hidden="true" class="required-asterisk">*</span></label
-            >
-            <input
-              type="tel"
-              id="phone"
-              name="phone"
-              formControlName="phone"
-              class="form-input"
-              autocomplete="tel"
-              aria-required="true"
-            />
-          </div>
-
-          <div class="form-group">
-            <label for="childAge" class="form-label">
-              Child's Age
-              <span aria-hidden="true" class="required-asterisk">*</span></label
-            >
+            <label for="program" class="form-label">
+              Program Interested In
+              <span aria-hidden="true" class="required-asterisk">*</span>
+            </label>
             <select
-              id="childAge"
-              name="childAge"
-              formControlName="childAge"
+              id="program"
+              name="program"
+              formControlName="program"
               class="form-select"
               aria-required="true"
             >
-              <option value="">Select an age range</option>
-              <option value="2-3 years">2-3 years</option>
-              <option value="3-4 years">3-4 years</option>
-              <option value="4-5 years">4-5 years</option>
-              <option value="Other">Other</option>
+              <option value="">Select a program</option>
+              <option value="2's Preschool Program">
+                2's Preschool Program
+              </option>
+              <option value="3's Preschool Program">
+                3's Preschool Program
+              </option>
+              <option value="4's Preschool Program">
+                4's Preschool Program
+              </option>
+              <option value="Extended Care">Extended Care</option>
+              <option value="Summer Program">Summer Program</option>
             </select>
           </div>
+
+          <fieldset class="form-group radio-group">
+            <legend class="form-label">
+              Is your child potty trained?
+              <span aria-hidden="true" class="required-asterisk">*</span>
+            </legend>
+            <div class="radio-options">
+              <label class="radio-label" for="pottyYes">
+                <input
+                  type="radio"
+                  id="pottyYes"
+                  name="pottyTrained"
+                  value="Yes"
+                  formControlName="pottyTrained"
+                />
+                Yes
+              </label>
+              <label class="radio-label" for="pottyNo">
+                <input
+                  type="radio"
+                  id="pottyNo"
+                  name="pottyTrained"
+                  value="No"
+                  formControlName="pottyTrained"
+                />
+                No
+              </label>
+            </div>
+          </fieldset>
 
           <div class="form-group">
             <label for="message" class="form-label">
